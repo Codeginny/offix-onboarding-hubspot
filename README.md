@@ -65,7 +65,7 @@ npm test
 
 | Capa | Qué uso |
 |---|---|
-| Frontend | HTML, CSS y JavaScript sin framework · PWA |
+| Frontend | HTML, CSS y TypeScript (strict) sin framework ni bundler: `tsc` compila `web/` a `public/` · PWA |
 | Backend | Node.js + TypeScript (strict) con servidor HTTP propio, sin dependencias en producción |
 | Integración | API REST v3 de HubSpot (contactos, negocios, asociaciones) · webhooks con firma v3 |
 | Datos | JSON en `data/estado.json` (se genera solo con datos ficticios) |
@@ -78,7 +78,8 @@ src/demo.ts          datos ficticios con semilla, pasos y etapas
 src/hubspot.ts       sincronización con HubSpot y verificación de firmas
 src/seguimiento.ts   pasos, días sin novedades y embudo
 src/tipos.ts         tipos del dominio (cliente, pedido, estado)
-public/              la app (PWA)
+web/app.ts           la interfaz (se compila a public/app.js con npm run build)
+public/              HTML, estilos y manifiesto de la PWA
 pruebas/             pruebas de sincronización y seguimiento
 docs/                flujo, guía para el cliente, marca y Figma
 ```
